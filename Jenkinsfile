@@ -3,11 +3,10 @@ pipeline {
 
     // Parameters: values set once, picked automatically on webhook trigger
     parameters {
-        string(name: 'BACKEND_SERVER_IP', defaultValue: '<backend-server-ip>', description: 'Public IP of backend EC2 server')
-        string(name: 'DEPLOY_DIR', defaultValue: '/home/ubuntu/backend-app', description: 'Directory on backend server to deploy app')
-    }
-
-    environment {
+    string(name: 'BACKEND_SERVER_IP', defaultValue: '184.73.107.124', description: 'Public IP of backend EC2 server')
+}
+    
+        environment {
         PYTHON = "/usr/bin/python3"
         VENV_DIR = "venv"
         SSH_CREDENTIALS = 'backend-server-ssh' // Jenkins SSH credentials ID for backend server
